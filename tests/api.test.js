@@ -77,3 +77,21 @@ test('POST /api/orders creates and lists order', async () => {
     server.close();
   }
 });
+
+test('POST /api/whatsapp processes WhatsApp webhook message', async () => {
+  const { server, baseUrl } = await startTestServer();
+  try {
+    const res = await fetch(`${baseUrl}/api/whatsapp`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: '+91-9876543210', mode: 'auto', text: 'What is the price?' }),
+    });
+    assert.equal(res.status, 200);
+    const data = await res.json();
+    assert.equal(data.channel, 'whatsapp');
+    assert.equal(data.delivered, true);
+    assert.match(data.reply, /Ceramic Coating/);
+  } finally {
+    server.close();
+  }
+});
