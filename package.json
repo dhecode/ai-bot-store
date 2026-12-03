@@ -1,0 +1,13 @@
+{
+  "name": "botforge-ai-store",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "BotForge Full-Stack AI Bot Marketplace, Interactive Sandbox, and Order Management Platform",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
