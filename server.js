@@ -5,6 +5,7 @@ import healthHandler from './api/health.js';
 import botsHandler from './api/bots.js';
 import chatHandler from './api/chat.js';
 import ordersHandler from './api/orders.js';
+import whatsappHandler from './api/whatsapp.js';
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -53,6 +54,10 @@ export function createServer(rootDir = process.cwd()) {
     if (urlPath === '/api/orders') {
       req.body = await readBody(req);
       return ordersHandler(req, res);
+    }
+    if (urlPath === '/api/whatsapp') {
+      req.body = await readBody(req);
+      return whatsappHandler(req, res);
     }
 
     const rel = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
